@@ -8,3 +8,10 @@
 # The About page was folded into the landing page; keep old links alive.
 /about   /   301
 /about/  /   301
+
+# Top-level pages from the old Quarto site, which served them as *.html.
+/research.html  /research/  301
+/software.html  /software/  301
+/teaching.html  /teaching/  301
+/blog.html      /blog/      301
+/about.html     /           301
