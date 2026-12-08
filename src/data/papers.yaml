@@ -30,14 +30,14 @@ safe_ts:
   visible: true
   ssid: 7c8803e90a51af3eb37504839be6a63552eed971
 homog_policy:
-  title: Experimentation for Homogenous Policy Change
+  title: Designing Multi-Arm Experiments for Global Average Treatment Effects Under Partial Interference
   authors:
   - Molly Offer-Westort
   - me
   year: 2026
   preprint: https://arxiv.org/abs/2101.12318
   visible: true
-  ssid: 1b8d1eef0ada504b5c43da95d523283e6eca1037
+  ssid: f292d771a8a0627899871e35b8021ff1a3fbce4e
 calib_hte:
   title: Calibration of Heterogeneous Treatment Effects in Randomized Experiments
   authors:
@@ -672,13 +672,15 @@ knowledge_decay:
   preprint: https://osf.io/preprints/osf/nm7zr_v2
   visible: true
   ssid: null
-designing_multi-arm__2021:
-  title: Designing Multi-Arm Experiments for Global Average Treatment Effects Under Partial Interference
+# Semantic Scholar's record for the same paper (arXiv 2101.12318) under its
+# earlier title. Published as `homog_policy`; kept hidden here so the sync
+# does not add it again.
+homog_policy_old_title:
+  title: Experimentation for Homogenous Policy Change
   authors:
-  - Molly R. Offer-Westort
+  - Molly Offer-Westort
   - me
-  year: 2021
+  year: 2026
   preprint: https://arxiv.org/abs/2101.12318
-  venue: null
   visible: false
-  ssid: f292d771a8a0627899871e35b8021ff1a3fbce4e
+  ssid: 1b8d1eef0ada504b5c43da95d523283e6eca1037
