@@ -11,12 +11,6 @@
   website: https://ddimmery.github.io/regweight/
   github: https://github.com/ddimmery/regweight
   package: https://cran.r-project.org/package=regweight
-- title: "tidyhte"
-  description: |
-    `tidyhte` provides tidy semantics for estimation of heterogeneous treatment effects through the use of Kennedy's (n.d.) doubly-robust learner.  
-    The goal of `tidyhte` is to use a sort of “recipe” design. This should (hopefully) make it extremely easy to scale an analysis of HTE from the common single-outcome / single-moderator case to many outcomes and many moderators. The configuration of `tidyhte` should make it extremely easy to perform the same analysis across many outcomes and for a wide-array of moderators. It’s written to be fairly easy to extend to different models and to add additional diagnostics and ways to output information from a set of HTE estimates.
-  website: https://ddimmery.github.io/tidyhte/
-  github: https://github.com/ddimmery/tidyhte
 - title: "bwd"
   description: |
     `bwd` provides a reference implementation of the Balancing Walk Design for online experimental design, from [Arbour, Dimmery, Mai & Rao (ICML 2022)](https://proceedings.mlr.press/v162/arbour22a.html).  
@@ -31,3 +25,17 @@
   website: https://ddimmery.github.io/pytest-stochastic/
   github: https://github.com/ddimmery/pytest-stochastic
   package: https://pypi.org/project/pytest-stochastic/
+- title: "Loupette"
+  description: |
+    [Loupette](https://loupette.org/) runs text classifiers entirely in your browser, so the text you check never leaves your device.  
+    Point it at an ONNX model on the Hugging Face Hub (or any CORS-enabled host) and you get a link that anyone can open and use, with nothing to install. Models that need more setup can be described with a short `loupette.json` file. It was inspired by Ben Recht's [Wizard Boxer](https://github.com/benjamin-recht/wizard-boxer), an open-source AI text detector, which you can [try in Loupette](https://loupette.org/run#model=ddimmery/wizard-boxer-v3). Results can be saved as a report image that records the model, settings and scores so that others can verify them. See [the announcement post](/posts/build-your-own-pangram/) for the motivation.
+  website: https://loupette.org/
+  github: https://github.com/ddimmery/loupette
+# Shown on the page in reverse order. tidyhte stays last here so that it is
+# first on the page: add new entries just above it.
+- title: "tidyhte"
+  description: |
+    `tidyhte` provides tidy semantics for estimation of heterogeneous treatment effects through the use of Kennedy's (n.d.) doubly-robust learner.  
+    The goal of `tidyhte` is to use a sort of “recipe” design. This should (hopefully) make it extremely easy to scale an analysis of HTE from the common single-outcome / single-moderator case to many outcomes and many moderators. The configuration of `tidyhte` should make it extremely easy to perform the same analysis across many outcomes and for a wide-array of moderators. It’s written to be fairly easy to extend to different models and to add additional diagnostics and ways to output information from a set of HTE estimates.
+  website: https://ddimmery.github.io/tidyhte/
+  github: https://github.com/ddimmery/tidyhte

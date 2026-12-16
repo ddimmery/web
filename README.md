@@ -345,8 +345,9 @@ rate limit. The script retries on 429s either way.
 ## Software
 
 `src/data/software.yaml` is a hand-maintained list. `description` is markdown and
-is rendered at build time. The page shows entries newest-first, i.e. the reverse
-of file order — append new packages to the bottom of the file.
+is rendered at build time. The page shows entries in the reverse of file order,
+so newest-first apart from `tidyhte`, which is kept last in the file to pin it to
+the top of the page — add new packages just above it.
 
 ## Teaching
 
