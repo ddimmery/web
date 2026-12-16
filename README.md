@@ -35,8 +35,10 @@ A `Makefile` wraps the common actions — run `make` (or `make help`) to list th
 `make dev`, `make build`, `make preview`, `make check`, `make clean`,
 `make papers` (Semantic Scholar sync), `make categories` (tag tally),
 `make fonts` / `make fonts-audit` (font subsets), `make brand` (icons and social
-card, see [Design notes](#design-notes)), and
-`make new-post SLUG=my-post-slug` to scaffold a draft post.
+card, see [Design notes](#design-notes)),
+`make new-post SLUG=my-post-slug` to scaffold a draft post, and
+`make newsletter SLUG=my-post-slug` to email a published one (see
+[Newsletter](#newsletter)).
 
 ## Project layout
 
@@ -63,7 +65,7 @@ public/                   favicons + touch icon, social card, robots.txt,
 scripts/                  sync-papers.mjs, vendor-mathjax.mjs, subset-fonts.mjs,
                           build-mark-assets.mjs, build-social-card.mjs,
                           rehype-mathjax-euler.mjs, lib/mathjax-euler.mjs,
-                          rehype-footnote-popovers.mjs
+                          rehype-footnote-popovers.mjs, send-newsletter.mjs
 ```
 
 ### Routes
@@ -211,6 +213,33 @@ end state Quarto's `freeze: auto` produced:
 
 Practically: treat the `.md`/`.mdx` file as the frozen render. If a figure needs
 updating, re-run the source, replace the image, and commit both.
+
+---
+
+## Newsletter
+
+`make newsletter` emails a post to the [Listmonk](https://listmonk.app/) list at
+`list.ddimmery.com`. It reads the post from the live `/blog.xml`, so deploy first.
+
+One-time setup: `cp .env.example .env` and fill in the Listmonk API user and
+token. `.env` is gitignored.
+
+```sh
+make newsletter-preview SLUG=my-post                  # write the email HTML to a temp file
+make newsletter SLUG=my-post TEST=me@example.com      # save a draft, mail it to me only
+make newsletter SLUG=my-post                          # send now
+make newsletter SLUG=my-post AT="2026-01-31 09:00"    # schedule, in this machine's timezone
+```
+
+- Sending and scheduling show the post, list and time, then ask for confirmation.
+- `TEST` addresses must already be subscribers in Listmonk (a Listmonk rule).
+- A post that already has a sent, scheduled, running or paused campaign is
+  refused unless you pass `FORCE=1`. Campaigns are matched on subject, i.e. the
+  post title, so retitling a post defeats the check.
+- `LISTS=3,4` overrides `LISTMONK_DEFAULT_LIST_ID`.
+- `scripts/send-newsletter.mjs` inlines the styles mail clients need. Math falls
+  back to MathML, which Gmail flattens to text; the script warns about that and
+  about emails long enough for Gmail to clip.
 
 ---
 

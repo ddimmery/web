@@ -4,7 +4,7 @@
 .PHONY: help
 help:
 	@echo "Available targets:"
-	@grep -E '^## ' $(MAKEFILE_LIST) | sed -E 's/^## ([a-z-]+): (.*)/  \1\t\2/' | expand -t 20
+	@grep -E '^## ' $(MAKEFILE_LIST) | sed -E 's/^## ([a-z-]+): (.*)/  \1\t\2/' | expand -t 22
 
 ## install: Install npm dependencies (npm ci)
 .PHONY: install
@@ -73,3 +73,19 @@ endif
 	@printf -- '---\ntitle: "TITLE"\ndescription: "DESCRIPTION"\ndate: "%s"\ncategories:\n  - CATEGORY\n# image: ./main-image.png\n# math: true\ndraft: true\n---\n\nWrite here.\n' "$$(date +%F)" \
 		> src/content/blog/$(SLUG)/index.md
 	@echo "Created src/content/blog/$(SLUG)/index.md (draft: true)"
+
+## newsletter: Email a live post: make newsletter SLUG=my-post [TEST=me@x.com] [AT="2026-01-31 09:00"] [LISTS=3] [FORCE=1]
+.PHONY: newsletter
+newsletter:
+ifndef SLUG
+	$(error Usage: make newsletter SLUG=my-post-slug [TEST=me@x.com] [AT="YYYY-MM-DD HH:MM"] [LISTS=3] [FORCE=1])
+endif
+	@node scripts/send-newsletter.mjs "$(SLUG)" $(if $(TEST),--test "$(TEST)") $(if $(AT),--at "$(AT)") $(if $(LISTS),--lists "$(LISTS)") $(if $(FORCE),--force)
+
+## newsletter-preview: Write a post's email HTML to a temp file, sending nothing: make newsletter-preview SLUG=my-post
+.PHONY: newsletter-preview
+newsletter-preview:
+ifndef SLUG
+	$(error Usage: make newsletter-preview SLUG=my-post-slug)
+endif
+	@node scripts/send-newsletter.mjs "$(SLUG)" --preview
