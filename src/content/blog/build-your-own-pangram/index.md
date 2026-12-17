@@ -97,6 +97,8 @@ The alternative to this is to use systems of screening that will likely mean rel
 The existence of a transparent screener maintains accessibility to those who need it.
 And if someone thinks the model is bad in some way, they can inspect it and they can modify it.
 Recht has [already accepted a PR](https://github.com/benjamin-recht/wizard-boxer/pull/3) fixing a bug in the model: submit your changes, too, and help make it work better.
+Maybe you'd prefer something trained on social science data?
+Paul Goldsmith-Pinkham [built a detector based on a corpus of 45,000 economics papers](https://paulgp.substack.com/p/how-do-we-know-if-writing-is-ai#%C2%A7we-can-even-make-our-own-detector)
 
 Most importantly, this isn't the 1990s, open source doesn't have to have an inconceivably worse learning curve.
 You can test text in your browser using a tool I built, [Loupette](https://loupette.org/run#model=ddimmery/wizard-boxer-v3) (also [open-source](https://github.com/ddimmery/loupette)).
