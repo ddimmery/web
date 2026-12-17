@@ -10,6 +10,8 @@ image: ./main-image.png
 # math: true
 ---
 
+*Kevin Munger and I are hosting a workshop on "[Methods of Metascience for a Machine Age](https://polmeth-workshop.ddimmery.com/)," attached to the EuroPolmeth Conference at the Hertie School in Berlin in late May. Submissions open until February 14.*
+
 We're all getting caught in a deluge of AI generated writing. 
 From our students, from our colleagues, and from random strangers on the internet.
 It's a problem.
